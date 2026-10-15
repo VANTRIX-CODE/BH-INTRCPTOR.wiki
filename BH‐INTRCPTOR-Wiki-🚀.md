@@ -81,6 +81,41 @@ Dies ist das Herzstück des Portals. Hier siehst du alle Parameter, die von der 
 Beispielhafte Anbindung an Homeassistant
 <img width="1021" height="867" alt="image" src="https://github.com/user-attachments/assets/b4070b1f-2514-4256-bdfa-8d430b6e8927" />
 
+### 6. Fehlerbehebung & Troubleshooting
+
+Sollten keine Daten mehr in deinem Smart Home (z.B. Home Assistant) ankommen, lässt sich die Fehlerquelle mit folgenden Schritten exakt eingrenzen:
+
+#### Schritt 1: Web-Portal Check (Hardware-Verbindung)
+Öffne das Web-Portal und navigiere in den Reiter **"Parameter"**.
+* **Zucken die grünen Badges und zeigen Werte an?**
+  $\rightarrow$ *Fazit:* Die Kommunikation mit der Heizung funktioniert einwandfrei. Der Fehler liegt bei MQTT oder Home Assistant (weiter mit Schritt 2).
+* **Zeigen die Badges nur ein Minus (`-`)?**
+  $\rightarrow$ *Fazit:* Der Daemon erhält keine Daten von der Heizung. Prüfe Kabelverbindungen, den ESP/ser2net Status oder stelle sicher, dass im Reiter "Kommunikation" Port und Baudrate korrekt sind.
+
+#### Schritt 2: Live-Logs des Daemons prüfen
+Überwache den Hintergrunddienst in Echtzeit. Logge dich per SSH ein und gib ein:
+```bash
+sudo journalctl -u bh-daemon.service -f
+```
+*(Mit `STRG + C` beendest du die Ansicht).*
+* Meldet das Log `[FEHLER] Keine MQTT Verbindung moeglich`? $\rightarrow$ Dein MQTT-Broker ist offline oder Zugangsdaten/IP sind falsch.
+* Meldet das Log `[WARNUNG] Keine Antwort von der Heizung (Timeout)`? $\rightarrow$ Die Heizung antwortet nicht (Kabel ab, ser2net tot).
+
+#### Schritt 3: Der "Deep-Debug" Modus
+Für maximale Analysekraft kannst du den Daemon zwingen, jedes einzelne gesendete und empfangene Byte auf dem Bildschirm auszugeben.
+1. Stoppe den Hintergrunddienst: `sudo systemctl stop bh-daemon.service`
+2. Starte den Daemon manuell im Debug-Modus: `/opt/bh-intrcptor/daemon -d`
+3. Beobachte die Ausgaben (z.B. ob der Startbefehl `LIN;` erfolgreich ist).
+4. Beende den Modus mit `STRG + C` und starte den Dienst normal neu: `sudo systemctl start bh-daemon.service`.
+
+#### Schritt 4: MQTT Traffic direkt abhören
+Sagt der Daemon "Alles ok!", aber Home Assistant reagiert nicht? Lausche direkt auf dem Broker:
+```bash
+mosquitto_sub -h localhost -t "heater/#" -v
+```
+Rattert hier im Sekundentakt Text über den Bildschirm, arbeitet der BH-INTRCPTOR absolut fehlerfrei. In diesem Fall solltest du Home Assistant neu starten oder die MQTT-Integration dort prüfen.
+
+---
 <br><br><br>
 
 <a name="-english-manual-wiki"></a>
@@ -145,3 +180,37 @@ This is the core of the portal. It displays all queryable parameters from the he
   * `1 = User (Write)`: Allowed to be changed via the Smart Home (e.g., adjusting a thermostat).
   * `2 = Expert`: Reserved for system experts.
 * **Active Switch:** Located on the far right. Only parameters with a "Green" (Active) switch are queried by the daemon, published to MQTT, and sent to Home Assistant via auto-discovery.
+
+### 6. Troubleshooting
+
+If data stops arriving in your Smart Home (e.g., Home Assistant), you can precisely isolate the error using the following steps:
+
+#### Step 1: Web Portal Check (Hardware Connection)
+Open the web portal and navigate to the **"Parameters"** tab.
+* **Are the green badges flashing and displaying values?**
+  $\rightarrow$ *Conclusion:* The physical communication with the heating unit is working perfectly. The error lies with MQTT or Home Assistant (proceed to Step 2).
+* **Are the badges only showing a dash (`-`)?**
+  $\rightarrow$ *Conclusion:* The daemon is not receiving data from the heating unit. Check cable connections, the ESP/ser2net status, or ensure the Port and Baudrate in the "Communication" tab are correct.
+
+#### Step 2: Check Daemon Live Logs
+Monitor the background service in real-time. Log in via SSH and execute:
+```bash
+sudo journalctl -u bh-daemon.service -f
+```
+*(Press `CTRL + C` to exit the log view).*
+* If the log says `[FEHLER] Keine MQTT Verbindung moeglich` $\rightarrow$ Your MQTT broker is offline or the IP/credentials are wrong.
+* If the log says `[WARNUNG] Keine Antwort von der Heizung (Timeout)` $\rightarrow$ The heating unit is not responding (cable unplugged, ser2net crashed).
+
+#### Step 3: Deep-Debug Mode
+For maximum analytical power, you can force the daemon to print every single byte sent and received to the screen.
+1. Stop the background service: `sudo systemctl stop bh-daemon.service`
+2. Start the daemon manually in debug mode: `/opt/bh-intrcptor/daemon -d`
+3. Observe the output (e.g., whether the initial login command `LIN;` is successful).
+4. Exit the mode by pressing `CTRL + C` and restart the normal background service: `sudo systemctl start bh-daemon.service`.
+
+#### Step 4: Intercept MQTT Traffic
+If the daemon reports everything is working fine but Home Assistant is unresponsive, listen directly to the broker:
+```bash
+mosquitto_sub -h localhost -t "heater/#" -v
+```
+If you see lines of data streaming across the screen every second, the BH-INTRCPTOR is doing its job flawlessly. In this case, try restarting Home Assistant or checking its MQTT integration settings.
