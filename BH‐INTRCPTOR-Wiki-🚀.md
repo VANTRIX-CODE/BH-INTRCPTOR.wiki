@@ -17,6 +17,8 @@
 Der **BH-INTRCPTOR** ist ein in C++ geschriebenes, hochstabiles Gateway zur Steuerung von Heizungsanlagen. Das System besteht aus einem ausfallsicheren Hintergrunddienst (Daemon), der die physische Kommunikation mit der Hardware sowie die MQTT-Datenübertragung (z.B. zu Home Assistant) übernimmt, und einem eingebetteten Web-Portal zur komfortablen Konfiguration. 
 
 Über das Web-Portal (erreichbar über den Webbrowser) lässt sich das gesamte System in Echtzeit anpassen. Das Portal ist in vier Hauptbereiche (Tabs) unterteilt, die nachfolgend im Detail erklärt werden.
+<img width="1316" height="583" alt="image" src="https://github.com/user-attachments/assets/d6d329eb-947e-4fa9-887c-fefd94d5cf1d" />
+
 
 ---
 
