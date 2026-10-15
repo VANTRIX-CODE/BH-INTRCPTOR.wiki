@@ -78,6 +78,9 @@ Dies ist das Herzstück des Portals. Hier siehst du alle Parameter, die von der 
 * **Active-Schalter:** Ganz rechts befindet sich der Hauptschalter für jeden Parameter. Nur Parameter, deren Schalter auf "Grün" steht, werden vom Daemon abgefragt, über MQTT gesendet und an Home Assistant übermittelt.
 <img width="1313" height="773" alt="image" src="https://github.com/user-attachments/assets/ecfe2ba9-c2ad-4ee9-8902-228179746a80" />
 
+Beispielhafte Anbindung an Homeassistant
+<img width="1021" height="867" alt="image" src="https://github.com/user-attachments/assets/b4070b1f-2514-4256-bdfa-8d430b6e8927" />
+
 <br><br><br>
 
 <a name="-english-manual-wiki"></a>
