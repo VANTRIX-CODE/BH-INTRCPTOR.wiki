@@ -19,7 +19,6 @@ Der **BH-INTRCPTOR** ist ein in C++ geschriebenes, hochstabiles Gateway zur Steu
 Über das Web-Portal (erreichbar über den Webbrowser) lässt sich das gesamte System in Echtzeit anpassen. Das Portal ist in vier Hauptbereiche (Tabs) unterteilt, die nachfolgend im Detail erklärt werden.
 <img width="1316" height="583" alt="image" src="https://github.com/user-attachments/assets/d6d329eb-947e-4fa9-887c-fefd94d5cf1d" />
 
-
 ---
 
 ### 2. Tab 1: Netzwerk & System
@@ -32,7 +31,7 @@ In diesem Reiter werden die grundlegenden System- und Sicherheitseinstellungen k
 * **Sicherheit & Passwörter:**
   * *Admin Passwort:* Das generelle Login-Passwort für das Webinterface. Das anfängliche Standard-Passwort lautet `admin123`.
   * *Fachmann PIN:* Die PIN zum Entsperren sensibler Einstellungen im Reiter "Parameter". Die Standard-PIN lautet `8844`.
-
+<img width="1315" height="506" alt="image" src="https://github.com/user-attachments/assets/0bc8e714-cd44-47a0-8ae3-17bb4e77f55b" />
 ---
 
 ### 3. Tab 2: Kommunikation
@@ -45,6 +44,7 @@ Hier wird definiert, wie der Daemon physisch oder logisch mit der Heizungsanlage
 * **Port / IP:** Bei einer lokalen Verbindung trägst du hier den Pfad ein (z.B. `/dev/ttyUSB0`). Bei einer Remote-Verbindung trägst du die IP-Adresse des Zielgeräts ein (z.B. `192.168.1.100`).
 * **TCP Port:** *(Wird nur bei Remote-Verbindungen eingeblendet)* Der Netzwerk-Port der Gegenstelle (z.B. `4001`).
 * **Serielle Parameter:** *(Werden nur bei lokalen Verbindungen eingeblendet)* Wähle hier passend zur Heizungsanlage die **Baudrate** (meist 9600 oder 19200), **Datenbits**, **Parität** und **Stoppbits** aus.
+<img width="1318" height="485" alt="image" src="https://github.com/user-attachments/assets/2c371924-2074-4e37-b0c8-aa1dc989040f" />
 
 ---
 
@@ -57,11 +57,13 @@ Damit die Heizungsdaten in deinem Smart Home (z.B. Home Assistant) ankommen, mus
 * **Secure MQTT (TLS/SSL):** Aktiviert die verschlüsselte Übertragung.
   * Wenn aktiviert, wechselt der Port automatisch auf `8883`.
   * Es wird ein neues Feld **CA Zertifikat Pfad** eingeblendet. Hier muss der absolute Pfad zum Zertifikat auf dem System angegeben werden (z.B. `/etc/ssl/certs/ca-certificates.crt`). Schaltest du TLS wieder aus, springt der Port zurück auf `1883`.
+<img width="1312" height="554" alt="image" src="https://github.com/user-attachments/assets/e1eff01d-436b-43d1-bda8-4ab4f23ef29d" />
 
 ---
 
 ### 5. Tab 4: Parameter (Datenbank)
 Dies ist das Herzstück des Portals. Hier siehst du alle Parameter, die von der Heizung abgefragt werden können.
+<img width="1324" height="606" alt="image" src="https://github.com/user-attachments/assets/4c5eaf4e-a817-4f27-bdc3-cd111109e582" />
 
 * **Der Fachmann-Modus:** Um versehentliche Fehlkonfigurationen zu vermeiden, sind alle Dropdown-Menüs und Schalter in diesem Reiter gesperrt (ausgegraut). Um Änderungen vorzunehmen, klicke oben rechts auf **"🔒 Fachmann Login"** und gib die PIN (Standard: `8844`) ein.
 * **Live-Werte:** Neben jedem Parameternamen siehst du ein kleines grünes Badge. Dieses zeigt den Live-Wert an, wie er aktuell von der Heizung kommt. Der Wert wird ressourcenschonend alle 2,5 Sekunden aus der RAM-Disk gelesen (verhindert SD-Karten-Verschleiß) und blinkt kurz auf, wenn er sich ändert.
@@ -74,7 +76,7 @@ Dies ist das Herzstück des Portals. Hier siehst du alle Parameter, die von der 
   * `1 = User (Schreiben)`: Der Wert darf vom Smart Home überschrieben werden (z.B. Solltemperatur anpassen).
   * `2 = Fachmann`: Nur für System-Experten (aktuell im Smart Home meist wie Read-Only behandelt).
 * **Active-Schalter:** Ganz rechts befindet sich der Hauptschalter für jeden Parameter. Nur Parameter, deren Schalter auf "Grün" steht, werden vom Daemon abgefragt, über MQTT gesendet und an Home Assistant übermittelt.
-
+<img width="1313" height="773" alt="image" src="https://github.com/user-attachments/assets/ecfe2ba9-c2ad-4ee9-8902-228179746a80" />
 
 <br><br><br>
 
